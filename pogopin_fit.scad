@@ -29,7 +29,7 @@ difference() {
     // Calculate current diameter
     d = start_d + (i * step);
     x_pos = (i * hole_spacing) + (hole_spacing / 2);
-    y_pos = block_width / 2;
+    y_pos = block_width / 2 + 1;
 
     // The hole
     translate([x_pos, y_pos, -1])
