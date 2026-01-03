@@ -11,13 +11,13 @@ end_d = 1.2;
 step = 0.1;
 
 font_size = 4;
-hole_spacing = 10;
-margin = 5;
+hole_spacing = 6;
+margin = 0;
 
 // Calculate number of holes (add epsilon to handle float precision)
 num_holes = floor((end_d - start_d + 0.0001) / step) + 1;
 block_length = (num_holes * hole_spacing) + margin;
-block_width = 15;
+block_width = 8;
 
 difference() {
   // Main block
@@ -37,13 +37,8 @@ difference() {
 
     // The text (debossed)
     // Positioned near the hole
-    translate([x_pos, 2, thickness - 0.6])
+    translate([x_pos, 1.5, thickness - 0.6])
       linear_extrude(1)
-        text(str(d), size=3, valign="bottom", halign="center");
+        text(str(d), size=2, valign="bottom", halign="center");
   }
-
-  // Direction/Label text
-  translate([margin / 2, block_width - 4, thickness - 0.6])
-    linear_extrude(1)
-      text("DIA (mm)", size=3, halign="left");
 }
